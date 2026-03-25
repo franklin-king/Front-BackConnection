@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo MVP（前后端连接）</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Todo MVP</h1>
+        <p class="subtitle">纯 HTML/CSS/JS + Express + PostgreSQL</p>
+      </header> 
+
+      <section class="panel">
+        <form id="todo-form" class="form">
+          <input
+            id="todo-title"
+            class="input"
+            type="text"
+            maxlength="200"
+            placeholder="输入一条待办..."
+            autocomplete="off"
+          />
+          <button class="button" type="submit">添加</button>
+        </form>
+        <div class="meta">
+          <span id="status" class="status"></span>
+          <button id="reload" class="link" type="button">刷新</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <ul id="todo-list" class="list"></ul>
+        <div id="empty" class="empty">暂无数据</div>
+      </section>
+
+      <section class="panel">
+        <h2 class="h2">调试信息</h2>
+        <div class="debug">
+          <div>API：<code id="api-base"></code></div>
+          <div>
+            健康检查：<a id="health-link" target="_blank" rel="noreferrer"
+              >/api/health</a
+            >
+          </div>
+          <div>
+            Todo 列表：<a id="todos-link" target="_blank" rel="noreferrer"
+              >/api/todos</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
